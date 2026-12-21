@@ -14,114 +14,154 @@
 }
 
 body {
-    background: #171717;
-    font-family: Arial, sans-serif;
+    background: #222;
     color: white;
-    min-height: 100vh;
+    font-family: Arial, sans-serif;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    min-height: 100vh;
 }
 
 .game {
     position: relative;
-    width: min(100vw, 360px);
-    aspect-ratio: 240 / 320;
-    background: url("login-bg.png") center / 100% 100% no-repeat;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 3 / 4;
+    min-height: 320px;
+    background: linear-gradient(#292929, #202020);
     overflow: hidden;
+    border-bottom: 2px solid #080808;
 }
 
-.click {
+.logo {
     position: absolute;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
+    top: 2%;
+    left: 7%;
+    width: 86%;
+    height: 15%;
+    object-fit: contain;
 }
 
-/* ИГРАТЬ */
+.vehicles {
+    position: absolute;
+    top: 17%;
+    left: 4%;
+    width: 92%;
+    height: 22%;
+}
+
+.truck {
+    position: absolute;
+    left: 8%;
+    top: 0;
+    width: 37%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.car {
+    position: absolute;
+    left: 31%;
+    bottom: 0;
+    width: 48%;
+    height: 85%;
+    object-fit: contain;
+    z-index: 2;
+}
+
+.motorcycle {
+    position: absolute;
+    right: 1%;
+    bottom: 0;
+    width: 25%;
+    height: 75%;
+    object-fit: contain;
+    z-index: 3;
+}
+
+.description {
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+    font-size: clamp(12px, 4vw, 15px);
+    line-height: 1.2;
+    text-shadow: 1px 1px 2px black;
+}
+
 .play {
-    left: 8.5%;
-    top: 53.8%;
+    position: absolute;
+    top: 54%;
+    left: 9%;
     width: 82%;
     height: 9%;
-}
-
-/* ВХОД */
-.login {
-    left: 8%;
-    top: 65.5%;
-    width: 30%;
-    height: 7%;
-}
-
-/* РЕГИСТРАЦИЯ */
-.register {
-    left: 44%;
-    top: 65.5%;
-    width: 48%;
-    height: 7%;
-}
-
-/* ОКНО АВТОРИЗАЦИИ */
-.modal {
-    display: none;
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,.94);
-    z-index: 10;
-    padding: 25px 20px;
-}
-
-.modal.active {
-    display: block;
-}
-
-.modal h2 {
-    text-align: center;
-    font-size: 23px;
-    margin: 25px 0;
-}
-
-.modal input {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    margin: 12px 0;
-    background: #292929;
-    border: 1px solid #777;
+    border: 2px solid #398c18;
+    border-radius: 2px;
+    background: linear-gradient(#70d52b, #319900 55%, #176000);
     color: white;
-    border-radius: 4px;
-    font-size: 15px;
-}
-
-.submit {
-    width: 100%;
-    padding: 12px;
-    background: linear-gradient(#68dc40, #168b0c);
-    border: 1px solid #a1ff76;
-    color: white;
+    font-size: clamp(17px, 5vw, 21px);
     font-weight: bold;
-    font-size: 17px;
-    margin-top: 12px;
+    text-shadow: 1px 2px 2px #174000;
+    box-shadow: inset 0 1px 2px #baff83, 0 2px 4px #111;
     cursor: pointer;
 }
 
-.close {
+.actions {
     position: absolute;
-    top: 12px;
-    right: 15px;
+    top: 67%;
+    left: 9%;
+    width: 82%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.actions button {
     background: none;
+    border: 0;
     color: white;
-    border: none;
-    font-size: 25px;
+    font-size: clamp(13px, 4vw, 16px);
+    font-weight: bold;
+    text-shadow: 1px 1px 2px black;
     cursor: pointer;
 }
 
-.message {
+.stats {
+    position: absolute;
+    top: 80%;
+    left: 35%;
+    width: 30%;
+    height: 12%;
+    background: #eee;
+    color: #222;
+    border: 2px solid #aaa;
+    font-size: clamp(7px, 2.4vw, 9px);
+    font-weight: bold;
+    padding: 2px;
     text-align: center;
-    margin-top: 15px;
-    font-size: 13px;
-    color: #b7e9a0;
+}
+
+.stats-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #aaa;
+    padding: 1px 2px;
+}
+
+.red { color: #b40000; }
+.blue { color: #164b9c; }
+
+.footer {
+    position: absolute;
+    bottom: 1%;
+    width: 100%;
+    text-align: center;
+    color: #ddd;
+    font-size: clamp(10px, 3vw, 12px);
+}
+
+button:active {
+    filter: brightness(0.85);
 }
 </style>
 </head>
@@ -130,62 +170,63 @@ body {
 
 <div class="game">
 
-    <button class="click play" onclick="openModal('login')"></button>
+    <img class="logo" src="logo.png">
 
-    <button class="click login" onclick="openModal('login')"></button>
-
-    <button class="click register" onclick="openModal('register')"></button>
-
-    <div class="modal" id="login">
-        <button class="close" onclick="closeModal()">×</button>
-
-        <h2>Вход в игру</h2>
-
-        <input type="text" placeholder="Логин">
-        <input type="password" placeholder="Пароль">
-
-        <button class="submit" onclick="showMessage()">
-            Войти
-        </button>
-
-        <div class="message" id="message"></div>
+    <div class="vehicles">
+        <img class="truck" src="truck.png">
+        <img class="car" src="red-car.png">
+        <img class="motorcycle" src="motorcycle.png">
     </div>
 
-    <div class="modal" id="register">
-        <button class="close" onclick="closeModal()">×</button>
+    <div class="description">
+        Гонки на крутых авто,<br>
+        власть, слава и<br>
+        красотки!
+    </div>
 
-        <h2>Регистрация</h2>
+    <button class="play" onclick="playGame()">Играть</button>
 
-        <input type="text" placeholder="Придумай логин">
-        <input type="password" placeholder="Придумай пароль">
-        <input type="password" placeholder="Повтори пароль">
+    <div class="actions">
+        <button onclick="login()">🔑 Вход</button>
+        <button onclick="register()">✏️ Регистрация</button>
+    </div>
 
-        <button class="submit" onclick="showMessage()">
-            Зарегистрироваться
-        </button>
+    <div class="stats">
+        <div class="stats-row">
+            <span class="red">TOP 100</span>
+            <span>274</span>
+        </div>
+        <div class="stats-row">
+            <span class="red">TOP 100</span>
+            <span>74969</span>
+        </div>
+        <div class="stats-row">
+            <span class="red">Шофёры</span>
+            <span class="blue">Сеть</span>
+        </div>
+        <div class="stats-row">
+            <span>2028</span>
+            <span>84010</span>
+        </div>
+    </div>
 
-        <div class="message" id="message2"></div>
+    <div class="footer">
+        © LitWink 2012-2017
     </div>
 
 </div>
 
 <script>
-function openModal(id) {
-    closeModal();
-    document.getElementById(id).classList.add("active");
+function playGame() {
+    alert("Скоро начало игры!");
 }
 
-function closeModal() {
-    document.querySelectorAll(".modal").forEach(modal => {
-        modal.classList.remove("active");
-    });
+function login() {
+    alert("Форма входа будет добавлена.");
 }
 
-function showMessage() {
-    document.getElementById("message").textContent =
-        "Подключение аккаунта будет добавлено позже.";
-    document.getElementById("message2").textContent =
-        "Регистрация будет подключена позже.";
+function register() {
+    alert("Форма регистрации будет добавлена.");
 }
 </script>
 
