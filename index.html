@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Большие гонки</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #171717;
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.game {
+    position: relative;
+    width: min(100vw, 360px);
+    aspect-ratio: 240 / 320;
+    background: url("login-bg.png") center / 100% 100% no-repeat;
+    overflow: hidden;
+}
+
+.click {
+    position: absolute;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* ИГРАТЬ */
+.play {
+    left: 8.5%;
+    top: 53.8%;
+    width: 82%;
+    height: 9%;
+}
+
+/* ВХОД */
+.login {
+    left: 8%;
+    top: 65.5%;
+    width: 30%;
+    height: 7%;
+}
+
+/* РЕГИСТРАЦИЯ */
+.register {
+    left: 44%;
+    top: 65.5%;
+    width: 48%;
+    height: 7%;
+}
+
+/* ОКНО АВТОРИЗАЦИИ */
+.modal {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.94);
+    z-index: 10;
+    padding: 25px 20px;
+}
+
+.modal.active {
+    display: block;
+}
+
+.modal h2 {
+    text-align: center;
+    font-size: 23px;
+    margin: 25px 0;
+}
+
+.modal input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    background: #292929;
+    border: 1px solid #777;
+    color: white;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.submit {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(#68dc40, #168b0c);
+    border: 1px solid #a1ff76;
+    color: white;
+    font-weight: bold;
+    font-size: 17px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #b7e9a0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <button class="click play" onclick="openModal('login')"></button>
+
+    <button class="click login" onclick="openModal('login')"></button>
+
+    <button class="click register" onclick="openModal('register')"></button>
+
+    <div class="modal" id="login">
+        <button class="close" onclick="closeModal()">×</button>
+
+        <h2>Вход в игру</h2>
+
+        <input type="text" placeholder="Логин">
+        <input type="password" placeholder="Пароль">
+
+        <button class="submit" onclick="showMessage()">
+            Войти
+        </button>
+
+        <div class="message" id="message"></div>
+    </div>
+
+    <div class="modal" id="register">
+        <button class="close" onclick="closeModal()">×</button>
+
+        <h2>Регистрация</h2>
+
+        <input type="text" placeholder="Придумай логин">
+        <input type="password" placeholder="Придумай пароль">
+        <input type="password" placeholder="Повтори пароль">
+
+        <button class="submit" onclick="showMessage()">
+            Зарегистрироваться
+        </button>
+
+        <div class="message" id="message2"></div>
+    </div>
+
+</div>
+
+<script>
+function openModal(id) {
+    closeModal();
+    document.getElementById(id).classList.add("active");
+}
+
+function closeModal() {
+    document.querySelectorAll(".modal").forEach(modal => {
+        modal.classList.remove("active");
+    });
+}
+
+function showMessage() {
+    document.getElementById("message").textContent =
+        "Подключение аккаунта будет добавлено позже.";
+    document.getElementById("message2").textContent =
+        "Регистрация будет подключена позже.";
+}
+</script>
+
+</body>
+</html>
